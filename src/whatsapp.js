@@ -63,7 +63,10 @@ export async function startWhatsApp() {
     const { connection, lastDisconnect, qr } = update;
 
     if (qr) {
-      console.log('\n📱 Scan this QR with WhatsApp > Linked Devices:\n');
+      const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(qr)}`;
+      console.log('\n📱 Open this link in your browser to see a scannable QR code:');
+      console.log(qrImageUrl);
+      console.log('\n(Also printing ASCII version below, in case the link works but this is easier for some setups)\n');
       qrcode.generate(qr, { small: true });
     }
 
