@@ -7,10 +7,12 @@ import { Boom } from '@hapi/boom';
 import qrcode from 'qrcode-terminal';
 import pino from 'pino';
 import { insertMsg, markRead } from './db.js';
+import path from 'path';
+import { DATA_DIR } from './config.js';
 
-// where the login session is saved -> MUST persist this folder on deploy
-// (mount it as a volume, otherwise every restart = re-scan QR)
-const AUTH_FOLDER = 'auth_session';
+// where the login session is saved -> lives inside DATA_DIR so it
+// persists correctly on the mounted volume (see config.js for why)
+const AUTH_FOLDER = path.join(DATA_DIR, 'auth_session');
 
 // Extracts readable text from any WhatsApp message type.
 // Captions are included where present; media without caption gets a clear label.
